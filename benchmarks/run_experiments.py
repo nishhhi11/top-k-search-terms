@@ -21,7 +21,7 @@ algorithms = {
 
 results = []
 
-for size in [500, 1000, 2000]:
+for size in [500, 1000, 2000, 5000, 10000]:
     for dataset in ["unique", "duplicate", "mixed"]:
         terms = generate_dataset(size, dataset)
         unique_count = len(set(terms))

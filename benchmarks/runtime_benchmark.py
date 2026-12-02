@@ -2,7 +2,7 @@
 import time
 
 
-def measure_runtime(algorithm, terms, k, repeats=5):
+def measure_runtime(algorithm, terms, k, repeats=10):
     times = []
 
     for _ in range(repeats):
