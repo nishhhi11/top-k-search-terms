@@ -19,79 +19,47 @@ algorithms = {
     "Min Heap": min_heap_top_k
 }
 
-sizes = [500, 1000, 2000]
-dataset_types = ["unique", "duplicate", "mixed"]
-
 results = []
 
-for size in sizes:
-    for dataset_type in dataset_types:
-        terms = generate_dataset(size, dataset_type)
+for size in [500, 1000, 2000]:
+    for dataset in ["unique", "duplicate", "mixed"]:
+        terms = generate_dataset(size, dataset)
         unique_count = len(set(terms))
 
-        k_values = sorted(set([
-            1,
-            min(5, unique_count),
-            min(20, unique_count),
-            unique_count
-        ]))
+        for k in sorted({1, min(5, unique_count),
+                         min(20, unique_count), unique_count}):
 
-        for k in k_values:
             expected = brute_force_top_k(terms, k)
 
             for name, algorithm in algorithms.items():
-
-                output = algorithm(terms, k)
-
-                if output != expected:
+                if algorithm(terms, k) != expected:
                     raise ValueError(f"{name} failed validation")
 
-                avg_time, std_dev = measure_runtime(
-                    algorithm, terms, k
-                )
-
-                peak_memory = measure_memory(
-                    algorithm, terms, k
-                )
+                avg, std = measure_runtime(algorithm, terms, k)
+                memory = measure_memory(algorithm, terms, k)
 
                 results.append([
-                    size,
-                    unique_count,
-                    dataset_type,
-                    k,
-                    name,
-                    avg_time,
-                    std_dev,
-                    peak_memory
+                    size, unique_count, dataset, k,
+                    name, avg, std, memory
                 ])
 
                 print(
-                    name,
-                    "Size:", size,
-                    "K:", k,
-                    "Time:", round(avg_time, 6),
-                    "Memory:", round(peak_memory, 2), "KB"
+                    name, "Size:", size, "K:", k,
+                    "Time:", round(avg, 6),
+                    "Memory:", round(memory, 2), "KB"
                 )
 
 
-output_file = Path("benchmarks/results/experiment_results.csv")
+file = Path("benchmarks/results/experiment_results.csv")
 
-with output_file.open("w", newline="") as file:
-    writer = csv.writer(file)
-
+with file.open("w", newline="") as f:
+    writer = csv.writer(f)
     writer.writerow([
-        "Input Size",
-        "Unique Terms",
-        "Dataset Type",
-        "K",
-        "Algorithm",
-        "Average Time (seconds)",
-        "Standard Deviation",
-        "Peak Memory (KB)"
+        "Input Size", "Unique Terms", "Dataset Type", "K",
+        "Algorithm", "Average Time (seconds)",
+        "Standard Deviation", "Peak Memory (KB)"
     ])
-
     writer.writerows(results)
 
-
 print("\nAll experiments completed!")
-print("Results saved to:", output_file)
+print("Results saved to:", file)
