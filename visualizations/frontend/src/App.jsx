@@ -50,8 +50,8 @@ const algorithmDetails = [
       'Store the frequencies in a Hash Map.',
       'Sort all terms by frequency and return the first K.'
     ],
-    time: 'O(N²)',
-    space: 'O(N)',
+    time: 'O(N · u + u log u), worst-case O(N²)',
+    space: 'O(N + u)',
     whyBetter: null
   },
   {
@@ -65,8 +65,8 @@ const algorithmDetails = [
       'Sort all unique terms by descending frequency and alphabetical order for ties.',
       'Return the first K terms.'
     ],
-    time: 'O(N log N)',
-    space: 'O(N)',
+    time: 'O(N + u log u)',
+    space: 'O(N + u)',
     whyBetter: 'Unlike Brute Force, this approach counts all terms in one pass using a Hash Map instead of scanning the entire input separately for every distinct term. This reduces the counting work from quadratic to linear on average.'
   },
   {
@@ -81,8 +81,8 @@ const algorithmDetails = [
       'Continue partitioning only the relevant side until the K-th position is found.',
       'Sort the selected K terms before returning the result.'
     ],
-    time: 'Expected O(N + K log K), worst-case O(N²)',
-    space: 'O(N)',
+    time: 'Expected O(N + u + K log K), worst-case O(N + u²)',
+    space: 'O(N + u)',
     whyBetter: 'Unlike Full Sorting, Quickselect does not need to completely sort every distinct term. It partitions the entries to identify the best K terms, then sorts only those K results. This can save work when K is much smaller than the input size.'
   },
   {
@@ -97,8 +97,8 @@ const algorithmDetails = [
       'Replace the root when a better candidate is found.',
       'Sort the final K candidates into the required ranking order.'
     ],
-    time: 'O(N log(K + 1))',
-    space: 'O(N)',
+    time: 'O(N + u log(K + 1) + K log K)',
+    space: 'O(N + u)',
     whyBetter: null
   }
 ]
