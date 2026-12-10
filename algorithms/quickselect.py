@@ -1,6 +1,5 @@
 import random
-from collections import Counter
-from core.normalization import normalize_terms
+from core.frequency import count_frequencies
 
 def quickselect_top_k(search_terms, k):
     if k < 0:
@@ -9,57 +8,36 @@ def quickselect_top_k(search_terms, k):
     if k == 0:
         return []
 
-    terms = normalize_terms(search_terms)
-    frequencies = Counter(terms)
-
-    items = list(frequencies.items())
-
-    if k >= len(items):
-        return sorted(
-            items,
-            key=lambda item: (-item[1], item[0])
-        )
+    items = list(count_frequencies(search_terms).items())
 
     def rank(item):
         return (-item[1], item[0])
 
-    left = 0
-    right = len(items) - 1
+    if k >= len(items):
+        return sorted(items, key=rank)
+
+    left, right = 0, len(items) - 1
     target = k - 1
 
-    while left <= right:
-        pivot_index = random.randrange(left, right + 1)
-        items[pivot_index], items[right] = (
-            items[right],
-            items[pivot_index]
-        )
+    while left < right:
+        p = random.randint(left, right)
+        items[p], items[right] = items[right], items[p]
 
-        pivot = items[right]
-        store_index = left
+        pivot = rank(items[right])
+        store = left
 
         for i in range(left, right):
-            if rank(items[i]) < rank(pivot):
-                items[i], items[store_index] = (
-                    items[store_index],
-                    items[i]
-                )
-                store_index += 1
+            if rank(items[i]) < pivot:
+                items[i], items[store] = items[store], items[i]
+                store += 1
 
-        items[store_index], items[right] = (
-            items[right],
-            items[store_index]
-        )
+        items[store], items[right] = items[right], items[store]
 
-        if store_index == target:
+        if store == target:
             break
-        elif store_index < target:
-            left = store_index + 1
+        elif store < target:
+            left = store + 1
         else:
-            right = store_index - 1
+            right = store - 1
 
-    top_k = items[:k]
-
-    return sorted(
-        top_k,
-        key=lambda item: (-item[1], item[0])
-    )
+    return sorted(items[:k], key=rank)

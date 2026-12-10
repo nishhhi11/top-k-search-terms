@@ -8,22 +8,7 @@ def brute_force_top_k(search_terms, k):
         return []
 
     terms = list(normalize_terms(search_terms))
-    unique_terms = set(terms)
 
-    frequencies = {}
+    frequencies = {term: terms.count(term) for term in set(terms)}
 
-    for term in unique_terms:
-        count = 0
-
-        for item in terms:
-            if item == term:
-                count += 1
-
-        frequencies[term] = count
-
-    sorted_terms = sorted(
-        frequencies.items(),
-        key=lambda item: (-item[1], item[0])
-    )
-
-    return sorted_terms[:k]
+    return sorted(frequencies.items(), key=lambda x: (-x[1], x[0]))[:k]

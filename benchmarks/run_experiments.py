@@ -1,4 +1,3 @@
-
 import csv
 from pathlib import Path
 
@@ -10,7 +9,6 @@ from algorithms.min_heap import min_heap_top_k
 from benchmarks.dataset_generator import generate_dataset
 from benchmarks.runtime_benchmark import measure_runtime
 from benchmarks.memory_benchmark import measure_memory
-
 
 algorithms = {
     "Brute Force": brute_force_top_k,
@@ -24,11 +22,9 @@ results = []
 for size in [500, 1000, 2000, 5000, 10000]:
     for dataset in ["unique", "duplicate", "mixed"]:
         terms = generate_dataset(size, dataset)
-        unique_count = len(set(terms))
+        u = len(set(terms))
 
-        for k in sorted({1, min(5, unique_count),
-                         min(20, unique_count), unique_count}):
-
+        for k in sorted({1, min(5, u), min(20, u), u}):
             expected = brute_force_top_k(terms, k)
 
             for name, algorithm in algorithms.items():
@@ -38,19 +34,13 @@ for size in [500, 1000, 2000, 5000, 10000]:
                 avg, std = measure_runtime(algorithm, terms, k)
                 memory = measure_memory(algorithm, terms, k)
 
-                results.append([
-                    size, unique_count, dataset, k,
-                    name, avg, std, memory
-                ])
+                results.append([size, u, dataset, k, name, avg, std, memory])
 
-                print(
-                    name, "Size:", size, "K:", k,
-                    "Time:", round(avg, 6),
-                    "Memory:", round(memory, 2), "KB"
-                )
-
+                print(f"{name} | Size: {size} | K: {k} | "
+                      f"Time: {avg:.6f}s | Memory: {memory:.2f} KB")
 
 file = Path("benchmarks/results/experiment_results.csv")
+file.parent.mkdir(parents=True, exist_ok=True)
 
 with file.open("w", newline="") as f:
     writer = csv.writer(f)
@@ -61,5 +51,4 @@ with file.open("w", newline="") as f:
     ])
     writer.writerows(results)
 
-print("\nAll experiments completed!")
-print("Results saved to:", file)
+print(f"\nAll experiments completed!\nResults saved to: {file}")
