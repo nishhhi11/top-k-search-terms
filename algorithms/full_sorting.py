@@ -1,18 +1,11 @@
+from core.frequency import count_frequencies
+def select_top_k_sorting(frequencies, k):
 
-from collections import Counter
-from core.normalization import normalize_terms
-
-
-def full_sorting_top_k(search_terms, k):
     if k < 0:
         raise ValueError("K cannot be negative")
 
     if k == 0:
         return []
-
-    terms = normalize_terms(search_terms)
-
-    frequencies = Counter(terms)
 
     sorted_terms = sorted(
         frequencies.items(),
@@ -20,3 +13,16 @@ def full_sorting_top_k(search_terms, k):
     )
 
     return sorted_terms[:k]
+
+
+def full_sorting_top_k(search_terms, k):
+
+    if k < 0:
+        raise ValueError("K cannot be negative")
+
+    if k == 0:
+        return []
+
+    frequencies = count_frequencies(search_terms)
+
+    return select_top_k_sorting(frequencies, k)

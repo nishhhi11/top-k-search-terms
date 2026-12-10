@@ -1,7 +1,6 @@
 
 import heapq
-from collections import Counter
-from core.normalization import normalize_terms
+from core.frequency import count_frequencies
 
 
 class ReverseLex:
@@ -12,19 +11,18 @@ class ReverseLex:
         return self.value > other.value
 
 
-def min_heap_top_k(search_terms, k):
+def select_top_k_heap(frequencies, k):
+
     if k < 0:
         raise ValueError("K cannot be negative")
 
     if k == 0:
         return []
 
-    terms = normalize_terms(search_terms)
-    frequencies = Counter(terms)
-
     heap = []
 
     for term, count in frequencies.items():
+
         entry = (count, ReverseLex(term), term)
 
         if len(heap) < k:
@@ -34,6 +32,7 @@ def min_heap_top_k(search_terms, k):
             worst_count = heap[0][0]
             worst_term = heap[0][2]
 
+            # Replace the weakest candidate if the new one is better.
             if count > worst_count or (
                 count == worst_count and term < worst_term
             ):
@@ -48,3 +47,16 @@ def min_heap_top_k(search_terms, k):
         result,
         key=lambda item: (-item[1], item[0])
     )
+
+
+def min_heap_top_k(search_terms, k):
+
+    if k < 0:
+        raise ValueError("K cannot be negative")
+
+    if k == 0:
+        return []
+
+    frequencies = count_frequencies(search_terms)
+
+    return select_top_k_heap(frequencies, k)
