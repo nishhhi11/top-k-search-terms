@@ -1,6 +1,4 @@
-
 from core.normalization import normalize_terms
-
 
 def brute_force_top_k(search_terms, k):
     if k < 0:
@@ -9,7 +7,7 @@ def brute_force_top_k(search_terms, k):
     if k == 0:
         return []
 
-    terms = normalize_terms(search_terms)
+    terms = list(normalize_terms(search_terms))
     unique_terms = set(terms)
 
     frequencies = {}

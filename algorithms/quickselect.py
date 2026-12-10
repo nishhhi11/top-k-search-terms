@@ -1,8 +1,6 @@
-
 import random
 from collections import Counter
 from core.normalization import normalize_terms
-
 
 def quickselect_top_k(search_terms, k):
     if k < 0:

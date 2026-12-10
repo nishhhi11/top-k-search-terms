@@ -1,7 +1,5 @@
-
 import heapq
 from core.frequency import count_frequencies
-
 
 class ReverseLex:
     def __init__(self, value):
@@ -9,7 +7,6 @@ class ReverseLex:
 
     def __lt__(self, other):
         return self.value > other.value
-
 
 def select_top_k_heap(frequencies, k):
 
