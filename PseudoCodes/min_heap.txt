@@ -1,0 +1,9 @@
+Normalize and count frequencies
+Initialize empty min-heap with capacity K
+FOR each frequency entry:
+    IF heap size < K:
+        Insert entry
+    ELSE IF entry outranks root:
+        Replace root
+Sort retained entries by (-frequency, term)
+RETURN result

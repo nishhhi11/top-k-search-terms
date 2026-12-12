@@ -1,0 +1,6 @@
+Normalize search terms into a list
+Find unique terms
+FOR each unique term:
+    Count occurrences by scanning the list
+Sort by (-frequency, term)
+RETURN first K terms

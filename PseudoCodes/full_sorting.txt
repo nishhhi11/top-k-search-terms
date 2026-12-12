@@ -1,0 +1,4 @@
+Normalize search terms
+Count frequencies using hash map
+Sort all entries by (-frequency, term)
+RETURN first K terms

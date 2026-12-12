@@ -1,0 +1,6 @@
+Normalize and count frequencies
+Convert frequency map into a list
+Choose a random pivot and partition
+Repeat on required partition until K-1 is reached
+Sort first K entries by (-frequency, term)
+RETURN first K terms
