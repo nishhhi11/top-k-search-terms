@@ -4,4 +4,4 @@ FOR each term in set:
     Count occurrences in the list
     Store frequency in dictionary
 Sort dictionary entries by (-frequency, term)
-RETURN first K entries
+RETURN first K entries 
