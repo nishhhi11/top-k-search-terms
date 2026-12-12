@@ -7,3 +7,10 @@ FOR each frequency entry:
         Replace root
 Sort retained entries by (-frequency, term)
 RETURN result
+
+1. Normalize and count frequencies using a hash map.
+2. Initialize an empty min-heap with capacity K.
+3. Insert python (3).
+4. Insert ai (2). It becomes the root.
+5. Compare java (1) with the root. Reject it because its frequency is smaller.
+6. Sort retained K entries and return them.

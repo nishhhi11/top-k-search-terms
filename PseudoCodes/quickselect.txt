@@ -4,3 +4,11 @@ Choose a random pivot and partition
 Repeat on required partition until K-1 is reached
 Sort first K entries by (-frequency, term)
 RETURN first K terms
+
+Steps
+1. Normalize and count frequencies using a hash map.
+2. Convert the dictionary into a list for index-based access.
+3. Randomly select a pivot, suppose ai (2).
+4. Partition candidates around the pivot.
+5. Continue on the required partition until target K − 1 is reached.
+6. Sort only the selected K candidates and return them.

@@ -2,3 +2,9 @@ Normalize search terms
 Count frequencies using hash map
 Sort all entries by (-frequency, term)
 RETURN first K terms
+
+Steps
+1. Normalize input.
+2. Count frequencies using a hash map in a single pass.
+3. Sort all U unique entries using Timsort.
+4. Return first K entries.

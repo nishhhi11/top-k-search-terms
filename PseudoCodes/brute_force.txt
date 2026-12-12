@@ -5,3 +5,11 @@ FOR each term in set:
     Store frequency in dictionary
 Sort dictionary entries by (-frequency, term)
 RETURN first K entries 
+
+Steps
+1. Normalize and store all terms in a list.
+2. Create a set of unique terms.
+3. Repeatedly scan the entire list for each unique term.
+4. Store frequencies in a dictionary.
+5. Sort all entries using Timsort.
+6. Return first K entries.
