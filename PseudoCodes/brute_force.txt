@@ -1,6 +1,7 @@
-Normalize search terms into a list
-Find unique terms
-FOR each unique term:
-    Count occurrences by scanning the list
-Sort by (-frequency, term)
-RETURN first K terms
+Normalize terms and store in a list
+Create a set of unique terms
+FOR each term in set:
+    Count occurrences in the list
+    Store frequency in dictionary
+Sort dictionary entries by (-frequency, term)
+RETURN first K entries
